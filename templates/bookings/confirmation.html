@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Booking confirmed — ReelTime{% endblock %}
+{% block content %}
+<section class="container section-space confirmation-wrap">
+  <div class="confirmation-card">
+    <div class="success-icon" aria-hidden="true">✓</div><span class="eyebrow">YOU'RE ALL SET</span>
+    <h1 class="page-title">Booking confirmed!</h1>
+    <p class="muted">Your movie night is officially on the calendar.</p>
+    <div class="booking-reference"><span>BOOKING REFERENCE</span><strong>{{ booking.booking_id }}</strong></div>
+    <div class="confirmation-details">
+      <div><span>Movie</span><strong>{{ booking.show.movie.title }}</strong></div>
+      <div><span>Cinema</span><strong>{{ booking.show.theatre.name }} · {{ booking.show.theatre.location }}</strong></div>
+      <div><span>Date &amp; time</span><strong>{{ booking.show.starts_at|date:"l, M j · g:i A" }}</strong></div>
+      <div><span>Seats</span><strong>{{ booking.seat_list }}</strong></div>
+      <div><span>Booked for</span><strong>{{ booking.customer_name }}</strong></div>
+      <div class="total-row"><span>Total paid</span><strong>₹{{ booking.total_amount }}</strong></div>
+    </div>
+    <p class="muted small mt-3">A copy of your booking details is shown here. Save your booking reference to look it up later.</p>
+    <a class="btn btn-accent mt-2" href="{% url 'home' %}">Back to movies</a>
+  </div>
+</section>
+{% endblock %}

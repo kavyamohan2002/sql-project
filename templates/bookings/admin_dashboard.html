@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Manage ReelTime{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <span class="eyebrow">STAFF DASHBOARD</span><h1 class="page-title">Cinema management</h1>
+  <div class="row g-3 my-3">
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Movies</span><strong>{{ movie_count }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Cinemas</span><strong>{{ theatre_count }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Active shows</span><strong>{{ show_count }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Bookings</span><strong>{{ booking_count }}</strong></div></div>
+  </div>
+  <a class="btn btn-accent mb-4" href="{% url 'admin:index' %}">Open admin management</a>
+  <h2 class="h4 mb-3">Recent bookings</h2>
+  <div class="table-responsive dark-table"><table class="table table-dark table-hover align-middle"><thead><tr><th>Reference</th><th>Customer</th><th>Movie / cinema</th><th>Show time</th><th>Total</th></tr></thead><tbody>
+    {% for booking in recent_bookings %}<tr><td>{{ booking.booking_id }}</td><td>{{ booking.customer_name }}<br><small class="muted">{{ booking.customer_email }}</small></td><td>{{ booking.show.movie.title }}<br><small class="muted">{{ booking.show.theatre.name }}</small></td><td>{{ booking.show.starts_at|date:"M j, g:i A" }}</td><td>₹{{ booking.total_amount }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted">No bookings yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

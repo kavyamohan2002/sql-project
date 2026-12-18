@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Choose your seats — {{ show.movie.title }}{% endblock %}
+{% block content %}
+<section class="container section-space seat-page">
+  <a class="back-link" href="{% url 'show_list' show.movie.slug show.theatre.id %}">← Back to showtimes</a>
+  <span class="eyebrow d-block mt-4">STEP 3 OF 3</span><h1 class="page-title">Choose your seats</h1>
+  <p class="muted">{{ show.movie.title }} <span class="dot">·</span> {{ show.theatre.name }} <span class="dot">·</span> {{ show.starts_at|date:"D, M j · g:i A" }}</p>
+  <form method="post" id="booking-form" data-ticket-price="{{ show.ticket_price }}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="seat-layout">
+      <div class="screen"><span>SCREEN</span></div>
+      <div class="seat-legend"><span><i class="legend-seat available"></i> Available</span><span><i class="legend-seat selected"></i> Selected</span><span><i class="legend-seat booked"></i> Booked</span></div>
+      <div class="seat-grid">
+        {% regroup seats by row_label as seat_rows %}
+        {% for row in seat_rows %}
+          <div class="seat-row"><span class="row-label">{{ row.grouper }}</span>
+            {% for seat in row.list %}
+              {% if seat.status == "booked" or seat.booking_id %}
+                <button class="seat booked" type="button" disabled aria-label="Seat {{ seat }} booked">{{ seat.seat_number }}</button>
+              {% else %}
+                <label class="seat-choice"><input type="checkbox" name="seats" value="{{ seat.id }}" {% if seat.id|stringformat:"s" in selected_seat_ids %}checked{% endif %}><span class="seat" aria-label="Seat {{ seat }}">{{ seat.seat_number }}</span></label>
+              {% endif %}
+              {% if forloop.counter == 4 %}<span class="seat-aisle" aria-hidden="true"></span>{% endif %}
+            {% endfor %}
+          </div>
+        {% empty %}<p class="muted">No seats are configured for this show.</p>{% endfor %}
+      </div>
+      {% if form.seats.errors %}<div class="field-error">{{ form.seats.errors }}</div>{% endif %}
+      <p class="muted small text-center mt-4 mb-0">All prices are per seat: <strong class="text-light">₹{{ show.ticket_price }}</strong></p>
+    </div>
+    <div class="booking-details">
+      <div class="section-heading mb-4"><div><span class="eyebrow">YOUR DETAILS</span><h2>Almost there</h2></div><div class="total-box"><span>Total</span><strong id="booking-total">₹0.00</strong></div></div>
+      <div class="row g-3">
+        <div class="col-md-4"><label class="form-label" for="{{ form.customer_name.id_for_label }}">Full name</label>{{ form.customer_name }}{% for error in form.customer_name.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+        <div class="col-md-4"><label class="form-label" for="{{ form.customer_email.id_for_label }}">Email address</label>{{ form.customer_email }}{% for error in form.customer_email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+        <div class="col-md-4"><label class="form-label" for="{{ form.customer_phone.id_for_label }}">Phone number</label>{{ form.customer_phone }}{% for error in form.customer_phone.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+      </div>
+      <button class="btn btn-accent btn-lg w-100 mt-4" type="submit">Confirm booking</button>
+      <p class="muted small text-center mt-3 mb-0">Seat availability and final price are verified securely when you book.</p>
+    </div>
+  </form>
+</section>
+{% endblock %}
+{% block extra_scripts %}<script src="{% static 'js/seats.js' %}"></script>{% endblock %}

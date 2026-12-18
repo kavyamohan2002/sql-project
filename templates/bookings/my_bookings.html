@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My Bookings — ReelTime{% endblock %}
+{% block content %}
+<section class="container section-space narrow-section">
+  <span class="eyebrow">YOUR TICKETS</span><h1 class="page-title">Look up a booking</h1>
+  <p class="muted">Enter the booking reference and email address used at checkout.</p>
+  <form method="get" class="lookup-card">
+    <div class="mb-3"><label class="form-label" for="{{ form.booking_id.id_for_label }}">Booking reference</label>{{ form.booking_id }}{% for error in form.booking_id.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+    <div class="mb-3"><label class="form-label" for="{{ form.customer_email.id_for_label }}">Email address</label>{{ form.customer_email }}{% for error in form.customer_email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+    <button class="btn btn-accent w-100" type="submit">Find booking</button>
+  </form>
+  {% if booking %}
+    <div class="booking-result mt-4">
+      <span class="eyebrow">BOOKING FOUND</span><h2>{{ booking.show.movie.title }}</h2>
+      <p class="muted">{{ booking.show.theatre.name }} · {{ booking.show.starts_at|date:"D, M j · g:i A" }}</p>
+      <p>Seats: <strong>{{ booking.seat_list }}</strong></p><p>Total: <strong>₹{{ booking.total_amount }}</strong></p>
+      <a href="{% url 'booking_confirmation' booking.booking_id %}">View confirmation →</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

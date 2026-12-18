@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — ReelTime{% endblock %}
+{% block content %}
+<section class="container detail-section section-space">
+  <div class="row align-items-center g-5">
+    <div class="col-md-5 col-lg-4">
+      {% if movie.poster_url %}<img class="detail-poster" src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+      {% else %}<div class="poster-art poster-one detail-poster"><span class="poster-kicker">{{ movie.genre|upper }}</span><strong>{{ movie.title }}</strong><span class="poster-bottom">{{ movie.language }} · {{ movie.duration_minutes }} MIN</span></div>{% endif %}
+    </div>
+    <div class="col-md-7 col-lg-8">
+      <span class="eyebrow">MOVIE DETAILS</span><h1 class="display-title">{{ movie.title }}</h1>
+      <div class="detail-facts"><span>{{ movie.genre }}</span><span>{{ movie.language }}</span><span>{{ movie.duration_minutes }} min</span><span>Released {{ movie.release_date|date:"M j, Y" }}</span></div>
+      <p class="detail-description">{{ movie.description }}</p>
+      <a class="btn btn-accent btn-lg" href="{% url 'theatre_list' movie.slug %}">Book tickets <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

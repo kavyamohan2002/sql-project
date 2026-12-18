@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Now Showing — ReelTime{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">YOUR SEAT IS WAITING</span>
+    <h1>Make tonight<br> <span class="text-accent">a movie night.</span></h1>
+    <p>Discover what's showing and book your perfect seat in a few clicks.</p>
+    <a class="btn btn-accent btn-lg" href="#movies">Explore movies <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="container section-space" id="movies">
+  <div class="section-heading">
+    <div><span class="eyebrow">NOW SHOWING</span><h2>Find your next favourite</h2></div>
+    <form method="get" class="search-form" role="search">
+      <label class="visually-hidden" for="movie-search">Search movies</label>
+      <input id="movie-search" class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search title, genre, language">
+      <button class="btn btn-accent" type="submit">Search</button>
+    </form>
+  </div>
+  <div class="row g-4">
+    {% for movie in movies %}
+      <div class="col-12 col-sm-6 col-lg-4">
+        <article class="movie-card h-100">
+          <a class="poster-wrap" href="{% url 'movie_detail' movie.slug %}" aria-label="View {{ movie.title }}">
+            {% if movie.poster_url %}<img class="movie-poster" src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">{% else %}
+              <div class="poster-art poster-{{ forloop.counter0|divisibleby:3|yesno:'one,two' }}" role="img" aria-label="Poster artwork for {{ movie.title }}"><span class="poster-kicker">{{ movie.genre|upper }}</span><strong>{{ movie.title }}</strong><span class="poster-bottom">{{ movie.language }} · {{ movie.duration_minutes }} MIN</span></div>
+            {% endif %}
+            <span class="poster-badge">NOW SHOWING</span>
+          </a>
+          <div class="movie-card-body">
+            <div class="d-flex justify-content-between gap-2"><h3>{{ movie.title }}</h3><span class="rating-chip">★ 4.8</span></div>
+            <p class="muted mb-3">{{ movie.genre }} <span class="dot">·</span> {{ movie.language }}</p>
+            <a class="btn btn-outline-light w-100" href="{% url 'movie_detail' movie.slug %}">Movie details</a>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="empty-state"><h3>No movies found</h3><p class="muted">{% if query %}Try another title, genre or language.{% else %}There are no movies available right now.{% endif %}</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

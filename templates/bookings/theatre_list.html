@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Choose a cinema — {{ movie.title }}{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <a class="back-link" href="{% url 'movie_detail' movie.slug %}">← Back to movie</a>
+  <span class="eyebrow d-block mt-4">STEP 1 OF 3</span><h1 class="page-title">Choose a cinema</h1>
+  <p class="muted mb-4">Available cinemas for <strong class="text-light">{{ movie.title }}</strong></p>
+  <div class="row g-3">
+    {% for theatre in theatres %}
+      <div class="col-12 col-lg-6"><a class="selection-card" href="{% url 'show_list' movie.slug theatre.id %}">
+        <span class="cinema-icon" aria-hidden="true">▣</span><span class="flex-grow-1"><strong>{{ theatre.name }}</strong><small>{{ theatre.location }}{% if theatre.address %} · {{ theatre.address }}{% endif %}</small></span><span class="card-arrow">→</span>
+      </a></div>
+    {% empty %}<div class="col-12"><div class="empty-state"><h3>No cinemas available</h3><p class="muted">There are no upcoming shows for this movie yet.</p></div></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

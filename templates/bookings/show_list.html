@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Choose a show — {{ movie.title }}{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <a class="back-link" href="{% url 'theatre_list' movie.slug %}">← Choose another cinema</a>
+  <span class="eyebrow d-block mt-4">STEP 2 OF 3</span><h1 class="page-title">Pick a showtime</h1>
+  <p class="muted mb-4">{{ movie.title }} <span class="dot">·</span> {{ theatre.name }}, {{ theatre.location }}</p>
+  <div class="show-list">
+    {% for show in shows %}
+      <a class="show-card" href="{% url 'seat_selection' show.id %}">
+        <span><strong>{{ show.starts_at|date:"D, M j" }}</strong><small>{{ show.starts_at|date:"g:i A" }}</small></span>
+        <span><small>From</small><strong class="price">₹{{ show.ticket_price }}</strong></span>
+        <span class="show-seats">{{ show.available_seat_count }} seats left</span><span class="card-arrow">→</span>
+      </a>
+    {% empty %}<div class="empty-state"><h3>No upcoming showtimes</h3><p class="muted">Please check back soon for new shows.</p></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}
